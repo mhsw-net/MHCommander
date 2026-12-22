@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 ships with Windows 10 1903 and every Windows 11, so the
+         exe runs everywhere without an installed runtime and stays under 300 kB. -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MHCommander</AssemblyName>
+    <RootNamespace>MHCommander</RootNamespace>
+    <Version>1.1.12</Version>
+    <Product>MHCommander</Product>
+    <Company>MHSW.NET</Company>
+    <Authors>MHSW.NET</Authors>
+    <Copyright>(C) MHSW.NET</Copyright>
+    <AssemblyTitle>MHCommander - two panel file manager</AssemblyTitle>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- per monitor v2 lives in app.manifest; 4.8 has no ApplicationHighDpiMode -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- custom controls are never used from the designer -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <!-- ZIP for Alt+F5. Part of .NET Framework itself (in the GAC), so nothing lands next to the exe -->
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <!-- the update check at start. Also in the GAC - HttpClient needs no package on 4.8 -->
+    <Reference Include="System.Net.Http" />
+    <!-- the dynamic binder for the shell automation objects (phones on a cable, Portable.cs). In the GAC too -->
+    <Reference Include="Microsoft.CSharp" />
+    <!-- WIC through WPF's imaging classes: HEIC, WebP and whatever else Windows has a codec for (PictureDecoder.cs). In the GAC -->
+    <Reference Include="PresentationCore" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+
+  <!-- the same icon file the exe wears, so the windows can show it too -->
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="MHCommander.app.ico" />
+  </ItemGroup>
+
+</Project>
