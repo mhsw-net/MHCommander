@@ -35,4 +35,6 @@ the right-click menu.
 
 `PROJECT.md` and `CLAUDE.md` are the working notes of the project, in Czech.
 
-(C) MHSW.NET
+## License
+
+[MIT](LICENSE) - (C) MHSW.NET
